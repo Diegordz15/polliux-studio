@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polliux Studio — Cuentos Mágicos</title>
+  <meta name="description" content="Polliux Studio crea experiencias interactivas seguras para familias. Conoce Cuentos Mágicos: lectura nocturna 100% offline con efectos de sonido activados por voz y modo audiolibro." />
+  <style>
+    :root {
+      --bg: #0f111a;
+      --card: #191d2c;
+      --card-inner: #131724;
+      --border: #2b314a;
+      --text: #f4efe6;
+      --muted: #c7c1d4;
+      --soft: #8f89a3;
+      --gold: #c9a96e;
+      --gold-bright: #ffd166;
+      --gold-dim: rgba(201, 169, 110, 0.14);
+      --btn-bg: #e8a849;
+      --btn-text: #1c140a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 24px 36px;
+      background: radial-gradient(circle at top center, #222842 0%, #151927 65%, #121521 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 22px;
+    }
+
+    .studio-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(201, 169, 110, 0.48);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .btn-secondary {
+      background: var(--card-inner);
+      color: var(--gold-bright);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .app-card h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      color: var(--gold-bright);
+    }
+
+    .platform-tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .app-card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+    }
+
+    .feature strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-card a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--soft);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="studio-pill">🌙 Polliux Studio</div>
+      <h1>Cuentos Mágicos</h1>
+      <p>
+        Experiencias interactivas de lectura nocturna diseñadas con cariño para madres, padres e hijos:
+        historias ilustradas, música original y efectos sonoros mágicos 100% sin internet ni anuncios.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="privacidad.html">🔒 Política de Privacidad</a>
+        <a class="btn btn-secondary" href="mailto:polliux37@gmail.com">✉️ Contacto y soporte</a>
+      </div>
+    </header>
+
+    <section class="app-card" aria-labelledby="app-title">
+      <div class="app-header">
+        <h2 id="app-title">✨ Lectura interactiva pensada para dormir</h2>
+        <span class="platform-tag">Android · Modo Nocturno</span>
+      </div>
+      <p>
+        Cuentos Mágicos transforma la hora del cuento en una experiencia cinematográfica tranquila,
+        sin pantallas brillantes que encandilen de noche y respetando al 100% la privacidad familiar.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <strong>🎙 Modo «Leer yo» offline</strong>
+          <span>Lee en voz alta y escucha cómo los efectos mágicos cobran vida al pronunciar palabras clave, sin internet ni grabaciones en la nube.</span>
+        </div>
+        <div class="feature">
+          <strong>🎧 Modo «Audiolibro»</strong>
+          <span>Narración teatral en español latino con música envolvente, karaoke suave palabra por palabra y cambio de escena automático.</span>
+        </div>
+        <div class="feature">
+          <strong>🛡️ Seguro para familias</strong>
+          <span>Sin anuncios, sin rastreadores, sin cuentas obligatorias y con puerta parental en compras de Google Play.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-card" aria-label="Soporte y documentación legal">
+      <div>
+        <h3>Polliux Studio · Soporte oficial</h3>
+        <p>
+          ¿Tienes dudas sobre <strong>Cuentos Mágicos</strong> o sobre nuestra política de familias?
+          Escríbenos a <a href="mailto:polliux37@gmail.com">polliux37@gmail.com</a>.
+        </p>
+      </div>
+      <a href="privacidad.html">Leer Política de Privacidad →</a>
+    </section>
+
+    <footer>
+      © 2026 Polliux Studio · <a href="privacidad.html">Política de Privacidad</a> · <a href="mailto:polliux37@gmail.com">polliux37@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
